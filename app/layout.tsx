@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { Providers } from '@/components/Providers';
+import { GoogleTag } from '@/components/GoogleTag';
 import { siteConfig } from '@/lib/data/site';
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body className="font-sans bg-white text-ink">
         <Providers>{children}</Providers>
+        <GoogleTag />
       </body>
     </html>
   );

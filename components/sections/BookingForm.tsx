@@ -15,6 +15,7 @@ import { bookingSchema, lessonTypes, type BookingFormValues } from '@/lib/schema
 import { useCreateBooking } from '@/lib/queries/useBookings';
 import { useSiteConfig } from '@/lib/queries/useSiteSettings';
 import { showSuccessSwal } from '@/lib/successSwal';
+import { trackContactConversion } from '@/lib/analytics';
 import { RevealText, FadeIn } from '@/components/motion/Reveal';
 
 const fieldClass =
@@ -45,6 +46,7 @@ export function BookingForm() {
     try {
       await createBooking.mutateAsync(payload);
       setSuccess(true);
+      trackContactConversion();
       reset();
       await showSuccessSwal({ text: 'Submitted successfully' });
     } catch {
