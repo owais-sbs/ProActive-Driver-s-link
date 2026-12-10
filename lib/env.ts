@@ -23,7 +23,7 @@ export function getSupabaseUrl(): string {
     readPublicEnv(['NEXT', 'PUBLIC', 'SUPABASE', 'URL']);
   if (!url) {
     throw new Error(
-      'Missing Supabase URL. Set NEXT_PUBLIC_SUPABASE_URL (and/or SUPABASE_URL) in Netlify.'
+      'Missing Supabase URL. Set NEXT_PUBLIC_SUPABASE_URL (and/or SUPABASE_URL) in Vercel.'
     );
   }
   if (!/^https?:\/\//i.test(url)) {
@@ -38,7 +38,7 @@ export function getSupabaseAnonKey(): string {
     readPublicEnv(['NEXT', 'PUBLIC', 'SUPABASE', 'ANON', 'KEY']);
   if (!key) {
     throw new Error(
-      'Missing Supabase anon key. Prefer SUPABASE_ANON_KEY on Netlify (not NEXT_PUBLIC_).'
+      'Missing Supabase anon key. Prefer SUPABASE_ANON_KEY on Vercel (not NEXT_PUBLIC_).'
     );
   }
   return key;

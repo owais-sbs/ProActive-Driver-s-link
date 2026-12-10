@@ -35,7 +35,7 @@ export function serverErrorResponse(scope: string, err: unknown, status = 500) {
   return NextResponse.json(
     {
       error: isConfig
-        ? 'Server configuration error. Check Netlify environment variables.'
+        ? 'Server configuration error. Check Vercel environment variables.'
         : 'Server error',
       code: isConfig ? 'ENV_CONFIG' : 'SERVER_ERROR',
       scope,

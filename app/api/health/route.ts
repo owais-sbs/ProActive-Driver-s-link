@@ -20,7 +20,7 @@ export async function GET() {
       },
       hint: ok
         ? 'Supabase server env looks present.'
-        : 'Missing NEXT_PUBLIC_SUPABASE_URL / SUPABASE_URL and/or SUPABASE_SERVICE_ROLE_KEY. On Netlify, set the service role key for Functions/runtime. Avoid exposing it during Builds if Secrets Scanning fails.',
+        : 'Missing NEXT_PUBLIC_SUPABASE_URL / SUPABASE_URL and/or SUPABASE_SERVICE_ROLE_KEY. On Vercel, add them under Project Settings > Environment Variables, then redeploy.',
     },
     { status: ok ? 200 : 503 }
   );

@@ -3,7 +3,7 @@
  *
  * Env names are built at runtime (join) so Next/webpack cannot
  * statically replace process.env.SECRET with the plaintext value
- * during `next build` (that embedding fails Netlify Secrets Scanning).
+ * during `next build` (that embedding would leak the secret into the build output).
  */
 import 'server-only';
 
@@ -31,7 +31,7 @@ export function getSupabaseServiceRoleKey(): string {
     readSecret(['SUPABASE', 'SERVICE', 'KEY']);
   if (!key) {
     throw new Error(
-      'Missing SUPABASE_SERVICE_ROLE_KEY. Set it in Netlify for Functions/runtime (not only Builds).'
+      'Missing SUPABASE_SERVICE_ROLE_KEY. Set it in Vercel under Project Settings > Environment Variables.'
     );
   }
   return key;
