@@ -2,8 +2,12 @@ import { NextResponse } from 'next/server';
 import { bookingSchema } from '@/lib/schemas/booking';
 import { adminClient } from '@/lib/adminClient';
 import { serverErrorResponse } from '@/lib/apiError';
+import { requireAdmin } from '@/lib/adminSession';
 
-export async function GET() {
+export async function GET(req: Request) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const supabase = adminClient();
     const { data, error } = await supabase

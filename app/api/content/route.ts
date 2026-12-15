@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { adminClient } from '@/lib/adminClient';
 import { serverErrorResponse } from '@/lib/apiError';
+import { requireAdmin } from '@/lib/adminSession';
 import { defaultSiteContent } from '@/lib/data/content';
 import type { ContentSection, SiteContentMap } from '@/types/content';
 
@@ -47,6 +48,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json().catch(() => null);
     if (!body?.section || !body?.data) {

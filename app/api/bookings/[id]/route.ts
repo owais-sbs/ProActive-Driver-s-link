@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { adminClient } from '@/lib/adminClient';
 import { serverErrorResponse } from '@/lib/apiError';
+import { requireAdmin } from '@/lib/adminSession';
 
 const statusSchema = z.object({
   status: z.enum(['Pending', 'Confirmed', 'Paid']),
@@ -11,6 +12,9 @@ export async function PATCH(
   req: Request,
   { params }: { params: { id: string } }
 ) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json().catch(() => null);
     if (!body) {
@@ -48,9 +52,12 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  _req: Request,
+  req: Request,
   { params }: { params: { id: string } }
 ) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const supabase = adminClient();
     const { error } = await supabase.from('bookings').delete().eq('id', params.id);

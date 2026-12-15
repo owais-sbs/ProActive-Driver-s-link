@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { adminClient } from '@/lib/adminClient';
 import { serverErrorResponse } from '@/lib/apiError';
+import { requireAdmin } from '@/lib/adminSession';
 
 const BUCKET = 'site-media';
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -11,6 +12,9 @@ const EXT_BY_TYPE: Record<string, string> = {
 };
 
 export async function POST(req: Request) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const form = await req.formData().catch(() => null);
     const file = form?.get('file');

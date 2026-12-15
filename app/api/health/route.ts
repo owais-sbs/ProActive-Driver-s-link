@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { envDiagnostics } from '@/lib/env';
 import { secretsDiagnostics } from '@/lib/secrets';
 
+// Evaluate on every request so it reports the live server's env, not build-time env.
+export const dynamic = 'force-dynamic';
+
 /**
  * Lightweight config check. Never returns secret values.
  */

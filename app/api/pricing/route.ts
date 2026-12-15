@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { adminClient } from '@/lib/adminClient';
 import { serverErrorResponse } from '@/lib/apiError';
+import { requireAdmin } from '@/lib/adminSession';
 import { defaultPricing } from '@/lib/data/pricing';
 import type { PricingPackage } from '@/types/pricing';
 
@@ -43,6 +44,9 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const denied = requireAdmin(req);
+  if (denied) return denied;
+
   try {
     const body = await req.json().catch(() => null);
     if (!body || !Array.isArray(body.packages)) {

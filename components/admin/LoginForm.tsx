@@ -19,12 +19,12 @@ export function LoginForm() {
     e.preventDefault();
     setError('');
     setLoading(true);
-    const ok = await login(email, password);
+    const result = await login(email, password);
     setLoading(false);
-    if (ok) {
+    if (result.ok) {
       router.push('/admin/dashboard');
     } else {
-      setError('Invalid email or password.');
+      setError(result.error);
     }
   };
 
@@ -97,9 +97,6 @@ export function LoginForm() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-mist">
-          Enter any email and password to access the admin dashboard.
-        </p>
       </div>
     </div>
   );
