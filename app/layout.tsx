@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { Providers } from '@/components/Providers';
 import { GoogleTag } from '@/components/GoogleTag';
+import { ContactClickTracker } from '@/components/ContactClickTracker';
 import { siteConfig } from '@/lib/data/site';
 
 const inter = Inter({
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans bg-white text-ink">
         <Providers>{children}</Providers>
         <GoogleTag />
+        <ContactClickTracker />
       </body>
     </html>
   );
